@@ -1,0 +1,12 @@
+name = "Healing Campfire"
+filename = "[治愈营火] healingcampfire-1.21.1-6.2.jar"
+side = "server"
+
+[download]
+url = "https://cdn.modrinth.com/data/kOuPUitF/versions/Dq3x3ElV/healingcampfire-1.21.1-6.2.jar"
+hash-format = "sha512"
+hash = "157d0a34b13f594297ec7d587e6ed9097e24c6c21d143990a899cda0989902580518ba98181beb55f539a7a0c8feaf94e2b6230a9aee2619d3e5ec4798ec2d3d"
+
+[update.modrinth]
+mod-id = "kOuPUitF"
+version = "Dq3x3ElV"

@@ -1,0 +1,8 @@
+name = "ExtendedAE"
+filename = "[AE2扩展] ExtendedAE-1.21-2.2.30-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Hybrizat/rail-modpack/releases/download/mods/mods-ff11fdb6b75a3045.jar"
+hash-format = "sha512"
+hash = "ff11fdb6b75a304545dd0e291eb1a433fa9056ed83ceecbc2a62f90f4d8236e993a6353395c46923d0916d12455884a5fd4d6ab0b6f582a831b6f215458cfa82"

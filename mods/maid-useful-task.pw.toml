@@ -1,0 +1,12 @@
+name = "Maid Useful Task"
+filename = "[女仆实用任务] 1.21.1-maid_useful_task-1.4.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/J8yr3TFW/versions/J6fi8q02/1.21.1-maid_useful_task-1.4.1.jar"
+hash-format = "sha512"
+hash = "5bf39945eeb5bd6a46ef90c72ffff5c8f9801e33412368b6ec02bbcf0c890f05e009062417735fd4e437b32894b99417d4af3c46c6af878efebb1989c0f281bd"
+
+[update.modrinth]
+mod-id = "J8yr3TFW"
+version = "J6fi8q02"

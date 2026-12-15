@@ -1,0 +1,8 @@
+name = "Create: Steam 'n' Rails 1.21.1"
+filename = "railways-0.2.0-beta.2+neoforge-mc1.21.1-local.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Hybrizat/rail-modpack/releases/download/mods/mods-d2f078b6a41df4ec.jar"
+hash-format = "sha512"
+hash = "d2f078b6a41df4ec1a251c442ee4ef413207b3218289e221372b91748097d5852e3a5957c30e16d9eadfebfcb6846de3d85afe42e13ea32087367cddd54092ac"

@@ -1,0 +1,8 @@
+name = "Flux Networks"
+filename = "[通量网络] FluxNetworks-1.21.1-8.0.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Hybrizat/rail-modpack/releases/download/mods/mods-24c3ecae0e49a4e8.jar"
+hash-format = "sha512"
+hash = "24c3ecae0e49a4e8fa9ca9cf3f99af36d185f95970249f414c8feb2f18fc2e5b3ad2700e17714c1bc5ebadf440de5dbc98fd4113a85fb9364aa2c5922a8366bf"

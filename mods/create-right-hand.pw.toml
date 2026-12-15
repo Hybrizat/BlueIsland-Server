@@ -1,0 +1,12 @@
+name = "Create: Right Hand"
+filename = "crh-1.4.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/RXhdo9xz/versions/IpAZzcBJ/crh-1.4.4.jar"
+hash-format = "sha512"
+hash = "fe52253a00f6331cbe5637f2b36fe52712100d30cf5a0669a9be1c06bfda5fee07ef738b75dca77de6d5b6076b2698507cce00ed61e9d7c92fc5d9f16853ea13"
+
+[update.modrinth]
+mod-id = "RXhdo9xz"
+version = "IpAZzcBJ"

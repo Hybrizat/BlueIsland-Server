@@ -1,0 +1,8 @@
+name = "Save My Shit Network"
+filename = "[救救我的答辩网络] smsn-neoforge-1.3.9-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Hybrizat/rail-modpack/releases/download/mods/mods-bc762eb9a96c4916.jar"
+hash-format = "sha512"
+hash = "bc762eb9a96c4916cbe33452be8b24973ab7dc4b164e31cbb3203a3784bb99810c1f388d90d08869253c2717f6bc8fc19c87476e7706e2ce14214c74ed82869b"

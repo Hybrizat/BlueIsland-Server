@@ -1,0 +1,12 @@
+name = "GD656Killicon"
+filename = "[GD656击杀图标] gd656killicon-1.1.0.020-1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/dWe4hPBb/versions/a2uttm7Y/gd656killicon-1.1.0.020-1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "9be5b7d05a6bc087f740513425e05b8295fe5040ffb15a8eb53ed84f554f48a1c08689dea8d64ac7419a5cd74b4c990eef867065529255b7796c28b4ab018f6a"
+
+[update.modrinth]
+mod-id = "dWe4hPBb"
+version = "a2uttm7Y"

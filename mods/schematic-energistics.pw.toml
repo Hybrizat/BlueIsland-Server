@@ -1,0 +1,12 @@
+name = "Schematic Energistics"
+filename = "schematicenergistics-1.21.1-1.5.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/2qXuuYu8/versions/FoT4upSX/schematicenergistics-1.21.1-1.5.3.jar"
+hash-format = "sha512"
+hash = "826fd96f8617921bcb5970dd43cc32f19efab1c07229c041018028e25d59c15b142a7d42b9c84b636eb4e599bb389011bda8a17063ab04f0fa228d9b4d349f2d"
+
+[update.modrinth]
+mod-id = "2qXuuYu8"
+version = "FoT4upSX"

@@ -1,0 +1,12 @@
+name = "Xaero's Minimap"
+filename = "xaerominimap-neoforge-1.21.1-26.3.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/1bokaNcj/versions/BaRqMqWN/xaerominimap-neoforge-1.21.1-26.3.0.jar"
+hash-format = "sha512"
+hash = "10f1c04d624ac303ae94a91b267a75d45bf5bcba91648d81bd64ace76cd577685f6ad78af5f15389f17e2fe55af9bad205c212dd116a9a061fd514dd68534b92"
+
+[update.modrinth]
+mod-id = "1bokaNcj"
+version = "BaRqMqWN"

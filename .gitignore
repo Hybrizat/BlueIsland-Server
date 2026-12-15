@@ -1,0 +1,6 @@
+# Local server mods used as build input; jars are never committed.
+server-mods/
+# Staging folder used while uploading jars to GitHub Releases.
+.asset-staging/
+__pycache__/
+*.pyc

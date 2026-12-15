@@ -1,0 +1,8 @@
+name = "Rhino"
+filename = "[犀牛] rhino-2101.2.7-build.85.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Hybrizat/rail-modpack/releases/download/mods/mods-ef9dc03e13ebcc2c.jar"
+hash-format = "sha512"
+hash = "ef9dc03e13ebcc2c8c3507396e5b0de551bb2376b966507efcd0c0140b74dfd3e17859ab8672ed3ddd37cda9999e689ae83f155a7dcdbb663cfcf7dcf50ecee7"

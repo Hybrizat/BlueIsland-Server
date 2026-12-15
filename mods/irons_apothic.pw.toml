@@ -1,0 +1,8 @@
+name = "Iron's Apothic"
+filename = "irons_apothic-2.2.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Hybrizat/rail-modpack/releases/download/mods/mods-57b45b36cfc68764.jar"
+hash-format = "sha512"
+hash = "57b45b36cfc68764cc64879a2f732a5448b043f5bd9bd4a340aac78a20c4464c69d723161a87e3f21676b75ee18f34a7ba9eeb19d938f836d9be04cfb742f559"

@@ -1,0 +1,12 @@
+name = "Winefox's Spellbooks"
+filename = "[酒狐的魔法书] winefoxs_spellbooks-1.21.1-1.0.0-beta.11.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/L43zIK5q/versions/39lSLf3I/winefoxs_spellbooks-1.21.1-1.0.0-beta.11.jar"
+hash-format = "sha512"
+hash = "5b6625577b43da5b21c8ed1c3804fac604227d585f5d06769ed6d2d21132045bb169f5a9beae8ceed150e46dd0ecf8c1e2eddfdf53deefb9eeeb3c78cc7cc4fb"
+
+[update.modrinth]
+mod-id = "L43zIK5q"
+version = "39lSLf3I"

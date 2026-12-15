@@ -1,0 +1,8 @@
+name = "Dungeons and Taverns"
+filename = "dungeons-and-taverns-v4.4.4.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Hybrizat/rail-modpack/releases/download/mods/mods-74075a489fcff3b9.jar"
+hash-format = "sha512"
+hash = "74075a489fcff3b926cb58a94ee906d47987366a7b3620f6be41b26e0a525e7378ca7e7ca4920d3aecbbf9399c9153a3a3ad7b5923fed10795e2b25215cb948f"

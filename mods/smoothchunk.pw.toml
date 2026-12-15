@@ -1,0 +1,8 @@
+name = "Smoothchunk mod"
+filename = "smoothchunk-1.21-4.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Hybrizat/rail-modpack/releases/download/mods/mods-1027130f7c161d84.jar"
+hash-format = "sha512"
+hash = "1027130f7c161d8402829470701400bbc1fe8a4322dad061d32bbcb4832ef17cac67fb8a83d6a8e26515eaa7c3bf277a42159f997e685260a25a5cfc54a2836a"

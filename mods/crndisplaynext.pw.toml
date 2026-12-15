@@ -1,0 +1,8 @@
+name = "CRN Display Native Extended"
+filename = "crndisplaynext-0.3.0-alpha.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Hybrizat/rail-modpack/releases/download/mods/mods-bac70487a6f36975.jar"
+hash-format = "sha512"
+hash = "bac70487a6f36975c440eb0b4757c267bd98d5b3226d5827780d8c3fd16f1e7501c64602757ecad016a0c6afa1330b87b7cf1f1bb4b0706dbe1489eb215b792c"

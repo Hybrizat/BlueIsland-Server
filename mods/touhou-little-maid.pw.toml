@@ -1,0 +1,12 @@
+name = "Touhou Little Maid"
+filename = "[车万女仆] touhoulittlemaid-1.5.0-neoforge+mc1.21.1-release.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/R0bDWFAW/versions/GASkwyV4/touhoulittlemaid-1.5.0-neoforge%2Bmc1.21.1-release.jar"
+hash-format = "sha512"
+hash = "0ba31ab82f029827850abab5f6fcc2663df6bd4bf50d5e55707b5afa39f6a560313c8d58a77b9b8be8d63d9e413061201018e3440660e5668e2a6d01badf7474"
+
+[update.modrinth]
+mod-id = "R0bDWFAW"
+version = "GASkwyV4"

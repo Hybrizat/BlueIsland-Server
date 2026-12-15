@@ -1,0 +1,14 @@
+name = "Rail Modpack"
+author = "Hybrizat"
+version = "2026.12.15"
+pack-format = "packwiz:1.1.0"
+description = "Minecraft 1.21.1 / NeoForge 21.1.219 server modpack, synced with packwiz."
+
+[index]
+file = "index.toml"
+hash-format = "sha512"
+hash = "ec53cabe9e21fd3e0667e9afabe85563182dfe4a2524286e7f548ed071cfa0fb319ede9b25ffd2f219a21720eaa59cb23588be8e83fd35811bde7e8cce36f925"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.219"

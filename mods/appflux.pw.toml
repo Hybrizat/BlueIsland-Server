@@ -1,0 +1,12 @@
+name = "Applied Flux"
+filename = "[应用通量] AppliedFlux-1.21-2.1.4-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/oMgZ004U/versions/sD979rMC/AppliedFlux-1.21-2.1.4-neoforge.jar"
+hash-format = "sha512"
+hash = "5dc7119bf192ee798b65dea7f28e279b74ef371a8e59f5147518dd7cddfcc3d45fd6161ce48815ff07f756a3226819f0ca03f62c8549dfe4d8ecc6191f70bd64"
+
+[update.modrinth]
+mod-id = "oMgZ004U"
+version = "sD979rMC"

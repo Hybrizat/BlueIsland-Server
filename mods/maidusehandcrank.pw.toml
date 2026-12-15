@@ -1,0 +1,12 @@
+name = "MaidUseHandCrank"
+filename = "[女仆摇曲柄] MaidUseHandCrank_1.5.4-neoforge_21.1.206-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/kVNtrRcL/versions/Ng5hlSEF/MaidUseHandCrank_1.5.4-neoforge_21.1.206-1.21.1.jar"
+hash-format = "sha512"
+hash = "bdc7adfb699aca8c143d503d10331f580ffef8f21e914ff9311fc375681ae18f15870a558fabf1be19ade473e55b216d61768a836b6fc924bc3f22dac590d91d"
+
+[update.modrinth]
+mod-id = "kVNtrRcL"
+version = "Ng5hlSEF"

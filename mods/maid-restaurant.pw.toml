@@ -1,0 +1,12 @@
+name = "Maid Restaurant"
+filename = "[女仆餐厅] maid_restaurant-0.2.9.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/RTiyYo0U/versions/vEgMAYm3/maid_restaurant-0.2.9.jar"
+hash-format = "sha512"
+hash = "35475f5536afcfac28b6d1291baa3b7f7c65dd97224a897566cb016f0a820172067d2717be6cec739feff9779f0b39a40f0686fb621ad1cc2189148a2e1cfe6b"
+
+[update.modrinth]
+mod-id = "RTiyYo0U"
+version = "vEgMAYm3"

@@ -1,0 +1,12 @@
+name = "Touhou Little Maid: Spell"
+filename = "[车万女仆：万法皆通] touhou_little_maid_spell-1.21.1-1.8.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/QHB4kBBS/versions/gdSnbdFe/touhou_little_maid_spell-1.21.1-1.8.1-neoforge.jar"
+hash-format = "sha512"
+hash = "80a0551b927d9d38f8cd060026b765728eb21b4e34e7ee4cb3b362851b3bdc4091c450cfac2ffe1c8f0c87f9de6f13b060986510a1fe79c647b569ea0a2774dd"
+
+[update.modrinth]
+mod-id = "QHB4kBBS"
+version = "gdSnbdFe"

@@ -1,0 +1,12 @@
+name = "Sophisticated Core"
+filename = "[精妙核心] sophisticatedcore-1.21.1-1.4.11.1559.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/nmoqTijg/versions/CBl46wvt/sophisticatedcore-1.21.1-1.4.11.1559.jar"
+hash-format = "sha512"
+hash = "5391b6ff5fe6d370496b152401cf8eadd0fff4b90026eaa68d29e050e7cae205ca127b4512232dcb13c39b1c362c2846a07180c354d4e6dfda8fbff7889f0527"
+
+[update.modrinth]
+mod-id = "nmoqTijg"
+version = "CBl46wvt"
