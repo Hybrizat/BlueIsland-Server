@@ -3,6 +3,6 @@ filename = "[暮色森林] twilightforest-1.21.1-4.8.3345-universal.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/rail-modpack/releases/download/mods/mods-371dd7079b174091.jar"
+url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-371dd7079b174091.jar"
 hash-format = "sha512"
 hash = "371dd7079b174091363327df70ed64c84e8e36fcab49b4c33bbcbe39650f6bccc12d3e14818cdfbbaa519a999f64a0a92c03ec981f55a315b044dc7cb5c27ef4"

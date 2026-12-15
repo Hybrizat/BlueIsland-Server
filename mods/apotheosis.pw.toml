@@ -3,6 +3,6 @@ filename = "Apotheosis-1.21.1-8.5.3.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/rail-modpack/releases/download/mods/mods-c33bd13bae9c1369.jar"
+url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-c33bd13bae9c1369.jar"
 hash-format = "sha512"
 hash = "c33bd13bae9c1369e428ff7c9f0d20571529ecc5442c3cef5c2d3672d11fb0bc798fe9824ca67ada602bad9e21f816984efdf19a6206a67ebebdd0ba9e80be61"

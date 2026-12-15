@@ -6,7 +6,9 @@ The pack mirrors the server's exact jars:
     from Modrinth's CDN (and carry Modrinth update metadata);
   * every other jar is uploaded to the GitHub release named by
     --release-tag (default: mods) under a hash-based asset name and referenced
-    by its release URL.
+    by its release URL;
+  * jars matching a line in tools/exclude-mods.txt are skipped (case-insensitive
+    substring match against mod IDs, display name and jar filename).
 
 No third-party Python libraries are required.
 """
@@ -37,11 +39,34 @@ except Exception:
     pass
 
 MODRINTH_API = "https://api.modrinth.com/v2"
-USER_AGENT = "rail-modpack-build/1.0 (+https://github.com/Hybrizat/rail-modpack)"
+USER_AGENT = "blueisland-server-build/1.0 (+https://github.com/Hybrizat/BlueIsland-Server)"
 DEFAULT_OWNER = "Hybrizat"
-DEFAULT_REPO = "rail-modpack"
+DEFAULT_REPO = "BlueIsland-Server"
 RELEASE_TAG = "mods"
 ASSET_PREFIX = "mods-"
+DEFAULT_EXCLUDE_FILE = Path(__file__).resolve().parent / "exclude-mods.txt"
+
+
+def load_exclude_patterns(path: Path | None) -> list[str]:
+    if path is None:
+        return []
+    if not path.is_file():
+        print(f"Exclude file not found, nothing excluded: {path}")
+        return []
+    patterns = []
+    for raw in path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        patterns.append(line.lower())
+    return patterns
+
+
+def exclusion_matches(rec: dict, patterns: list[str]) -> list[str]:
+    haystack = [rec["jar"].lower(), *(modid.lower() for modid in rec["modIds"])]
+    if rec.get("displayName"):
+        haystack.append(rec["displayName"].lower())
+    return [pattern for pattern in patterns if any(pattern in value for value in haystack)]
 
 
 def sha512_file(path: Path) -> str:
@@ -287,6 +312,24 @@ def build(args) -> None:
         })
         records.append(rec)
 
+    exclude_path = Path(args.exclude_file) if args.exclude_file else None
+    exclude_patterns = load_exclude_patterns(exclude_path)
+    excluded = []
+    if exclude_patterns:
+        kept_after_exclude = []
+        for rec in records:
+            hits = exclusion_matches(rec, exclude_patterns)
+            if hits:
+                rec = dict(rec)
+                rec["excludePatterns"] = hits
+                excluded.append(rec)
+            else:
+                kept_after_exclude.append(rec)
+        records = kept_after_exclude
+    print(f"Excluded {len(excluded)} jar(s) by policy file {exclude_path.name if exclude_path else '(none)'}.")
+    for rec in excluded:
+        print(f"  - excluded {rec['jar']} ({', '.join(rec['excludePatterns'])})")
+
     selected, dropped = dedupe(records)
     print(f"Kept {len(selected)} unique mods; dropped {len(dropped)} duplicate jar(s).")
     for rec in dropped:
@@ -398,7 +441,8 @@ def build(args) -> None:
 
     matched = len(selected) - len(assets)
     print()
-    print(f"Done: {len(selected)} mods, {matched} from Modrinth, {len(assets)} hosted on GitHub releases.")
+    print(f"Done: {len(selected)} mods, {matched} from Modrinth, {len(assets)} hosted on GitHub releases, "
+          f"{len(excluded)} jar(s) excluded by policy.")
     print("Sides:", ", ".join(f"{k}={v}" for k, v in sorted(side_counts.items())))
     print("Hosted jars:")
     for rec in selected:
@@ -411,9 +455,20 @@ def build(args) -> None:
     report = {
         "built_at": datetime.now().isoformat(timespec="seconds"),
         "source_mods_dir": mods_dir.name,
+        "exclude_file": exclude_path.name if exclude_path else None,
         "selected": len(selected),
         "matched_modrinth": matched,
         "hosted": len(assets),
+        "excluded": [
+            {
+                "jar": r["jar"],
+                "modIds": r["modIds"],
+                "version": r["version"],
+                "sha512": r["sha512"],
+                "matched_patterns": r["excludePatterns"],
+            }
+            for r in excluded
+        ],
         "dropped_duplicates": [
             {"jar": r["jar"], "version": r["version"], "sha512": r["sha512"], "reason": r["reason"]}
             for r in dropped
@@ -423,6 +478,7 @@ def build(args) -> None:
             for r in selected if r.get("assetName")
         ],
     }
+    (repo_dir / "tools").mkdir(parents=True, exist_ok=True)
     (repo_dir / "tools" / "last-build.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -435,9 +491,13 @@ def main() -> None:
     parser.add_argument("--owner", default=DEFAULT_OWNER)
     parser.add_argument("--repo", default=DEFAULT_REPO)
     parser.add_argument("--release-tag", default=RELEASE_TAG)
-    parser.add_argument("--pack-name", default="Rail Modpack")
+    parser.add_argument("--exclude-file", default=str(DEFAULT_EXCLUDE_FILE),
+                        help="lines are case-insensitive substrings matched against mod IDs, "
+                             "display names and jar filenames; '#' starts a comment")
+    parser.add_argument("--pack-name", default="BlueIsland-Server")
     parser.add_argument("--description",
-                        default="Minecraft 1.21.1 / NeoForge 21.1.219 server modpack, synced with packwiz.")
+                        default="BlueIsland-Server - Minecraft 1.21.1 / NeoForge 21.1.219 "
+                                "server modpack, synced with packwiz.")
     parser.add_argument("--version", default=None)
     parser.add_argument("--upload-assets", action="store_true",
                         help="upload missing hosted jars to the GitHub release via gh")

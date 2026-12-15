@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild template/rail-modpack-prism.zip (a Prism Launcher instance).
+"""Rebuild template/BlueIsland-Server-prism.zip (a Prism Launcher instance).
 
 The archive contains a MultiMC/Prism instance with the two packwiz installer
 jars and a pre-launch command. Importing the zip once is the only manual step
@@ -15,7 +15,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PACK_URL = "https://hybrizat.github.io/rail-modpack/pack.toml"
+PACK_URL = "https://hybrizat.github.io/BlueIsland-Server/pack.toml"
 BOOTSTRAP_VERSION = "v0.0.3"
 INSTALLER_VERSION = "v0.5.14"
 BOOTSTRAP_URL = f"https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/{BOOTSTRAP_VERSION}/packwiz-installer-bootstrap.jar"
@@ -32,8 +32,8 @@ OverrideEnv=false
 PreLaunchCommand="$INST_JAVA" -jar packwiz-installer-bootstrap.jar --bootstrap-no-update --bootstrap-main-jar packwiz-installer.jar -s client {PACK_URL}
 WrapperCommand=
 iconKey=default
-name=Rail Modpack
-notes=Rail Modpack - 1.21.1 NeoForge 21.1.219. Mods sync automatically on launch.
+name=BlueIsland-Server
+notes=BlueIsland-Server - 1.21.1 NeoForge 21.1.219. Mods sync automatically on launch.
 """
 
 MMC_PACK = """{
@@ -54,14 +54,14 @@ MMC_PACK = """{
 
 
 def download(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "rail-modpack-template/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "blueisland-server-template/1.0"})
     with urllib.request.urlopen(req, timeout=120) as response:
         return response.read()
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", default=str(ROOT / "template" / "rail-modpack-prism.zip"))
+    parser.add_argument("--output", default=str(ROOT / "template" / "BlueIsland-Server-prism.zip"))
     parser.add_argument("--bootstrap-jar", help="reuse a local bootstrap jar instead of downloading")
     parser.add_argument("--installer-jar", help="reuse a local installer jar instead of downloading")
     args = parser.parse_args()
@@ -72,10 +72,10 @@ def main() -> None:
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("rail-modpack/instance.cfg", INSTANCE_CFG)
-        zf.writestr("rail-modpack/mmc-pack.json", MMC_PACK)
-        zf.writestr("rail-modpack/.minecraft/packwiz-installer-bootstrap.jar", bootstrap)
-        zf.writestr("rail-modpack/.minecraft/packwiz-installer.jar", installer)
+        zf.writestr("BlueIsland-Server/instance.cfg", INSTANCE_CFG)
+        zf.writestr("BlueIsland-Server/mmc-pack.json", MMC_PACK)
+        zf.writestr("BlueIsland-Server/.minecraft/packwiz-installer-bootstrap.jar", bootstrap)
+        zf.writestr("BlueIsland-Server/.minecraft/packwiz-installer.jar", installer)
     print(f"wrote {output} ({output.stat().st_size} bytes)")
 
 

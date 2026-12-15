@@ -3,6 +3,6 @@ filename = "kubejs-neoforge-2101.7.2-build.368.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/rail-modpack/releases/download/mods/mods-443ddce7c1e4a0dc.jar"
+url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-443ddce7c1e4a0dc.jar"
 hash-format = "sha512"
 hash = "443ddce7c1e4a0dc2ed55174610716c5be0c3b375ebaa0ca1f125055e1be1409d85bbd43b9f8bab55baf2db58cefd43a0ca6db33aec908ac94bee2a40b51b6c2"

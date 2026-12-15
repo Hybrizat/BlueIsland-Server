@@ -1,27 +1,17 @@
 {
-  "built_at": "2026-12-15T21:41:57",
-  "source_mods_dir": "source-mods",
-  "selected": 205,
-  "matched_modrinth": 181,
-  "hosted": 24,
+  "built_at": "2026-12-15T22:47:29",
+  "source_mods_dir": "archive-mods",
+  "exclude_file": "exclude-mods.txt",
+  "selected": 212,
+  "matched_modrinth": 187,
+  "hosted": 25,
+  "excluded": [],
   "dropped_duplicates": [
     {
-      "jar": "[机械动力：中央厨房] create-central-kitchen-2.3.0.jar",
-      "version": "2.3.0",
-      "sha512": "36c13e70c28efbf811c57c6fca76279aba7a1d94c8a3e85d6f78f525cb01deee56d7e52968b595b3193532c8f3a44cf9022d5a009e5c97cca16aabafb6d3d40e",
-      "reason": "identical copies of create-central-kitchen-2.3.0.jar"
-    },
-    {
-      "jar": "[JEI物品管理器] jei-1.21.1-neoforge-19.27.0.340.jar",
-      "version": "19.27.0.340",
-      "sha512": "8bad8eb3c8e974f867e23e4d74598f603c5fbf03eb5356a386dd37cb9fa23e08ad1f58be6b7be50d2fbf9d3fbfaeac8584c70ced736df4b8f82c7c75be242998",
-      "reason": "identical copies of jei-1.21.1-neoforge-19.27.0.340.jar"
-    },
-    {
-      "jar": "superbwarfare-0.8.9-final-mc1.21.1-9b5284f4.jar",
-      "version": "0.8.9",
-      "sha512": "6d3eeff13f5634d6f3e977cc490fea1c8af607ae02c66eadcb2af90ae76e17bb67256189687598e6dcd4bdcadbcf429f5564cea09a77a99774b2d08c3b5ec0e6",
-      "reason": "multiple versions (0.8.9.1, 0.8.9); kept 0.8.9.1"
+      "jar": "[车万女仆：万法皆通] touhou_little_maid_spell-1.21.1-1.7.0-neoforge.jar",
+      "version": "1.7.0-neoforge",
+      "sha512": "79fbb6b76069eb75f75a6283ed1a2877f041e5c8da3e2e6c2b2d6255da10b49967f1a7d850903ef99525fca92de4953bf360297f13b4da5edfef88ebb005d22c",
+      "reason": "multiple versions (1.7.0-neoforge, 1.8.1-neoforge); kept 1.8.1-neoforge"
     }
   ],
   "hosted_jars": [
@@ -114,6 +104,11 @@
       "jar": "irons_apothic-2.2.0.jar",
       "asset": "mods-57b45b36cfc68764.jar",
       "sha512": "57b45b36cfc68764cc64879a2f732a5448b043f5bd9bd4a340aac78a20c4464c69d723161a87e3f21676b75ee18f34a7ba9eeb19d938f836d9be04cfb742f559"
+    },
+    {
+      "jar": "kotlinforforge-5.11.0-all.jar",
+      "asset": "mods-9f6928c881bf952c.jar",
+      "sha512": "9f6928c881bf952c31b48b3f4d8531a7372ecd66d0f1969c036d03d4c218d3491b08af840af49da2ece49f2b88cc45471e21876ab29935ace46e32823f9767ac"
     },
     {
       "jar": "kubejs-neoforge-2101.7.2-build.368.jar",

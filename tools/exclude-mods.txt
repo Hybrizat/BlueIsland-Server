@@ -1,0 +1,18 @@
+# Mods that must NOT be included in the player pack.
+#
+# The build script reads this file and drops any jar whose mod ID, display
+# name, or filename contains one of the lines below (case-insensitive).
+# Lines starting with '#' are comments.
+#
+# Policy: client-side, scenario-specific helper mods that are not part of
+# normal gameplay (recording / cinematic / schematic projection tools) are
+# excluded from the player pack. Practical HUD/UI/information mods (JEI, Jade,
+# Xaero's maps, durability tooltip, ...) are intentionally kept.
+#
+# The 2026-12-15 server export did not contain any of these mods; the list is
+# here so they are dropped automatically if a future server export includes
+# them. Add or remove IDs as needed.
+replaymod
+flashback
+litematica
+schematica
