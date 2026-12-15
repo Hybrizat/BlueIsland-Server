@@ -68,7 +68,14 @@ java -jar packwiz-installer-bootstrap.jar --bootstrap-no-update \
 - 但**不要**放一个与清单中模组同 modId、不同版本的 jar。安装器不认识这个手工 jar，两边同时存在时 NeoForge 可能报重复 mod；需要换版本时请等维护者更新清单；
 - 服务端强制要求的模组不能自行替换版本，否则会进不去服务器。
 
-### 4. 注意事项
+### 4. 从旧模板迁移
+
+如果你之前导入过旧的 `rail-modpack` 模板实例，旧页面地址 `https://hybrizat.github.io/rail-modpack/pack.toml` 现在已经 **404**。二选一：
+
+- **推荐**：下载新的 `BlueIsland-Server-prism.zip`，重新导入一个全新实例。最干净，但会重新下载模组。
+- **保留现有实例**（自己加的客户端模组和配置都还在）：Prism → 右键实例 → **Edit** → **Settings** → **Custom Commands**，把 **Pre-launch command** 里的地址替换成 `https://hybrizat.github.io/BlueIsland-Server/pack.toml`，然后启动。安装器会按新清单更新受管文件，清单外的模组不动。
+
+### 5. 注意事项
 
 - **首次请用模板新建实例**。如果你以前的实例 `mods/` 里已经手工放过旧 jar，安装器不会认领这些文件，旧版本可能残留。用全新模板最稳。
 - 在 Prism 里直接“禁用”一个受管模组不会生效：下次启动会被重新下载。若确实需要可选模组，需要维护者在清单里标记 `optional`。
