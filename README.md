@@ -110,6 +110,7 @@ git push
   - 同一 modId 的多个版本，保留版本号更高（相同则取修改时间更新）的那个。
   控制台会打印每次删掉了什么；本次构建删掉了 3 个重复文件（JEI 副本、Create 中央厨房副本、旧版 Superb Warfare）。
 - `pack.toml` 的 `version` 默认是构建日期，仅作展示。
+- 脚本会收录 `--mods-dir` 中**所有** `*.jar`。运行更新前请确认目录里没有临时放入的开发/测试 jar（例如测试时临时塞进去的 RailDesk），否则它们也会被发布给所有玩家。
 - **不要**在仓库里运行 `packwiz update --all` 后直接提交：那会把模组升到 Modrinth 最新版，可能和服务器不一致。这个仓库的“最新 = 服务器正在用的版本”，以 `build_pack.py` 的结果为准。
 - 每次 push 后 GitHub Actions 会运行 `tools/verify_pack.py` 检查哈希链。
 - GitHub Pages 从 `main` 分支根目录发布；push 后通常 1 分钟内生效。
