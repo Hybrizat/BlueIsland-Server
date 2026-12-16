@@ -194,7 +194,7 @@ gh release upload mods template/BlueIsland-Server-prism.zip --clobber
 
 ### 关于 Release 里的 jar
 
-当前清单只有 3 个 jar 仍由本仓库 Release 提供（`CRN Display Native Extended`、`Dungeons and Taverns`、`Railways` 本地版）。另外 22 个此前放在 Release 的 jar 已通过 CurseForge 指纹回退迁移到 CurseForge 来源；它们的旧 Release 资产仍保留，以便旧清单/回滚时仍能下载，但新清单不再引用它们。
+当前清单只有 3 个 jar 仍由本仓库 Release 提供（`CRN Display Native Extended`、`Dungeons and Taverns`、`Railways` 本地版）。另外 22 个此前放在 Release 的 jar 已通过 CurseForge 指纹回退迁移到 CurseForge 来源，并且已经从 Release 中清理；现在 Release 只保留当前清单引用的 3 个 jar 和 Prism 模板。
 
 仓库是公开的，Release 中的 jar 对所有人可见可下载；继续使用前请自行确认相关模组的许可证/分发条款允许这样分发。若某个模组不允许再分发，需要从清单中移除并让玩家单独安装——这会破坏完全一键更新，建议优先寻找允许分发的来源或 Modrinth/CurseForge 上的同版本文件。
 
