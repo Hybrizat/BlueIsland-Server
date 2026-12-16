@@ -1,10 +1,11 @@
 {
-  "built_at": "2026-12-15T22:47:29",
+  "built_at": "2026-12-16T08:33:26",
   "source_mods_dir": "archive-mods",
   "exclude_file": "exclude-mods.txt",
   "selected": 212,
   "matched_modrinth": 187,
-  "hosted": 25,
+  "matched_curseforge": 22,
+  "hosted": 3,
   "excluded": [],
   "dropped_duplicates": [
     {
@@ -14,86 +15,146 @@
       "reason": "multiple versions (1.7.0-neoforge, 1.8.1-neoforge); kept 1.8.1-neoforge"
     }
   ],
-  "hosted_jars": [
+  "curseforge_jars": [
     {
       "jar": "Apotheosis-1.21.1-8.5.3.jar",
-      "asset": "mods-c33bd13bae9c1369.jar",
-      "sha512": "c33bd13bae9c1369e428ff7c9f0d20571529ecc5442c3cef5c2d3672d11fb0bc798fe9824ca67ada602bad9e21f816984efdf19a6206a67ebebdd0ba9e80be61"
+      "project_id": 313970,
+      "file_id": 8102047,
+      "sha1": "9a334c834b4b11f90c0b86595fd0a47fae3a8e3a"
     },
     {
       "jar": "ApothicAttributes-1.21.1-2.9.1.jar",
-      "asset": "mods-ed6f589effc5740b.jar",
-      "sha512": "ed6f589effc5740b8335cb600d75c53bc12da9e0fc08780a63ddb273ecd78cd4f6095e7502bd88eb5831a9ba50655d48e30b3b5897454efef327d6b4aceec910"
+      "project_id": 898963,
+      "file_id": 7445079,
+      "sha1": "e7f669e1b45d75076200436f37c40a6dd3b6a6ff"
     },
     {
       "jar": "ApothicEnchanting-1.21.1-1.5.3.jar",
-      "asset": "mods-d79d06015f728dd3.jar",
-      "sha512": "d79d06015f728dd3da8d3d97cd196759850d18f5c883e7da41823a18713437d869b20ff65cdd4083b3088d9e18cdb7f4947b3ca63fcc9966329df329d9cc2d4b"
+      "project_id": 1063926,
+      "file_id": 8107222,
+      "sha1": "751276a13db49a5f2202e50715b8864f5ae40cb6"
     },
     {
       "jar": "ApothicSpawners-1.21.1-1.3.4.jar",
-      "asset": "mods-adea2019da25433a.jar",
-      "sha512": "adea2019da25433a88136de4bca2e6d6ba57bf4a0d44033d7a37fa00364e5fc036b95966653b089b6d248f0d3aa1aa5ecbb4f13255637093c43286e7e384e134"
+      "project_id": 986583,
+      "file_id": 7492121,
+      "sha1": "26d701238bdb76a497a64f588409419ad067e557"
     },
     {
       "jar": "ConstructionSticks-1.21.1-1.3.0.jar",
-      "asset": "mods-a9432e8de07208bb.jar",
-      "sha512": "a9432e8de07208bbb7eb79b91e080202c9991f60af88902c78341aa48e17f2e4be352cc6447592c318ee23e5b536b743e75cb901fad98d9a76084983a2c97e02"
+      "project_id": 1156098,
+      "file_id": 7687867,
+      "sha1": "c73da674b08848c835ff45eadf47fdc8584fef82"
     },
     {
       "jar": "[AE2扩展] ExtendedAE-1.21-2.2.30-neoforge.jar",
-      "asset": "mods-ff11fdb6b75a3045.jar",
-      "sha512": "ff11fdb6b75a304545dd0e291eb1a433fa9056ed83ceecbc2a62f90f4d8236e993a6353395c46923d0916d12455884a5fd4d6ab0b6f582a831b6f215458cfa82"
+      "project_id": 892005,
+      "file_id": 7727948,
+      "sha1": "f1f6a705a97bf0f42eb323c43428b5a46ff2eea8"
     },
     {
       "jar": "[伐树] FallingTree-1.21.1-1.21.1.11.jar",
-      "asset": "mods-b59056e34a827b4f.jar",
-      "sha512": "b59056e34a827b4feb14c7c6706a1b612d21126fb8331943f7217e6c82e7f731e9f6e1909c1840e40923c69746affac4f481bd6e3f84a4e118847e29c312ab00"
+      "project_id": 349559,
+      "file_id": 6835168,
+      "sha1": "626e7ec3a979dcc15d8e65c53207572c41c1b255"
     },
     {
       "jar": "[救救我的答辩网络] smsn-neoforge-1.3.9-1.21.1.jar",
-      "asset": "mods-bc762eb9a96c4916.jar",
-      "sha512": "bc762eb9a96c4916cbe33452be8b24973ab7dc4b164e31cbb3203a3784bb99810c1f388d90d08869253c2717f6bc8fc19c87476e7706e2ce14214c74ed82869b"
+      "project_id": 1129397,
+      "file_id": 7704589,
+      "sha1": "c699a7ab258e9eaf2a1ae240e6d79cf951cd9f02"
     },
     {
       "jar": "[暮色森林] twilightforest-1.21.1-4.8.3345-universal.jar",
-      "asset": "mods-371dd7079b174091.jar",
-      "sha512": "371dd7079b174091363327df70ed64c84e8e36fcab49b4c33bbcbe39650f6bccc12d3e14818cdfbbaa519a999f64a0a92c03ec981f55a315b044dc7cb5c27ef4"
+      "project_id": 227639,
+      "file_id": 7797302,
+      "sha1": "9cfd4154928433e2f1f6cfc3deb48c284debb580"
     },
     {
       "jar": "[犀牛] rhino-2101.2.7-build.85.jar",
-      "asset": "mods-ef9dc03e13ebcc2c.jar",
-      "sha512": "ef9dc03e13ebcc2c8c3507396e5b0de551bb2376b966507efcd0c0140b74dfd3e17859ab8672ed3ddd37cda9999e689ae83f155a7dcdbb663cfcf7dcf50ecee7"
+      "project_id": 416294,
+      "file_id": 8218748,
+      "sha1": "370598a1d2321c8a705ce539eb970375f20150c3"
     },
     {
       "jar": "[生活调味料：胡萝卜版] solcarrot-1.21.1-1.16.6.jar",
-      "asset": "mods-41a98cbc3bce02d6.jar",
-      "sha512": "41a98cbc3bce02d66c448496af853c351cb669e97ffb31b12d52c7ef84cbf8aa5a85d59e100b49d4c939d2ca093d96f413d8a6a155db43ab1d6f62f41f7289b3"
+      "project_id": 277616,
+      "file_id": 7374098,
+      "sha1": "32e9bbe18ae1f2f7f672ce08af51ec1928599182"
     },
     {
       "jar": "[通达铁路] tongdarailway-1.0.1+mc21.1.jar",
-      "asset": "mods-011eebbb75a38972.jar",
-      "sha512": "011eebbb75a38972e30a725bb9cb1411b338cf106f9e6e6bba39b904aa15f8bd6b6ccab7876d8852fb14db01da412fe76c5ad7b8b12a0a3ad82229fc233ffb8c"
+      "project_id": 1381363,
+      "file_id": 7553971,
+      "sha1": "97eef55892a2c1957f314d03e3d244e94ed510b2"
     },
     {
       "jar": "[通量网络] FluxNetworks-1.21.1-8.0.0.jar",
-      "asset": "mods-24c3ecae0e49a4e8.jar",
-      "sha512": "24c3ecae0e49a4e8fa9ca9cf3f99af36d185f95970249f414c8feb2f18fc2e5b3ad2700e17714c1bc5ebadf440de5dbc98fd4113a85fb9364aa2c5922a8366bf"
+      "project_id": 248020,
+      "file_id": 6089446,
+      "sha1": "183342f454428084748f2784c8efd748664a9f9c"
     },
     {
       "jar": "coroutil-neoforge-1.21.0-1.3.9.jar",
-      "asset": "mods-302ef8483df9af75.jar",
-      "sha512": "302ef8483df9af7547613be9f0b82606b7d2a42ea8b94c18dc1ed8ca040ba91f761ca0b195d2db8ac0972de30dbe2294508c47efc0d1a8f1805dd36402b5bb38"
+      "project_id": 237749,
+      "file_id": 7796187,
+      "sha1": "0f5a6309ce8394721b97740e6f3e45665f13b8de"
     },
+    {
+      "jar": "cupboard-1.21-3.5.jar",
+      "project_id": 326652,
+      "file_id": 7746488,
+      "sha1": "e5f55c8f9d172048fe6f8b919cda1dbe3cbfbc70"
+    },
+    {
+      "jar": "irons_apothic-2.2.0.jar",
+      "project_id": 1244863,
+      "file_id": 8048938,
+      "sha1": "25292e52346f0cd4f27fe8e820789f6eb6a1c9dd"
+    },
+    {
+      "jar": "kotlinforforge-5.11.0-all.jar",
+      "project_id": 351264,
+      "file_id": 7471280,
+      "sha1": "a8b9f1233336ca9fe4702bc2cc5a6f97ad5e3b65"
+    },
+    {
+      "jar": "kubejs-neoforge-2101.7.2-build.368.jar",
+      "project_id": 238086,
+      "file_id": 8083208,
+      "sha1": "cd8e1e392d642e4d0f1fbc099d93da105c263d0d"
+    },
+    {
+      "jar": "lionfishapi-2.6.jar",
+      "project_id": 1001614,
+      "file_id": 6168249,
+      "sha1": "3d9059ea05839e0daab926848d91ecb14ca5a4d4"
+    },
+    {
+      "jar": "smoothchunk-1.21-4.1.jar",
+      "project_id": 582327,
+      "file_id": 6296628,
+      "sha1": "f54d5d352e15560240f151a7d054096a33a58f4a"
+    },
+    {
+      "jar": "structureessentials-1.21.1-4.8.jar",
+      "project_id": 832882,
+      "file_id": 6732857,
+      "sha1": "79f88be6fa9d56cf4b13dca68efc46872d54c391"
+    },
+    {
+      "jar": "trade-cycling-neoforge-1.21.1-1.0.18.jar",
+      "project_id": 570431,
+      "file_id": 6497876,
+      "sha1": "f0c95fb82f68f2c7402e0615a5d241e6097920cf"
+    }
+  ],
+  "curseforge_skipped": [],
+  "hosted_jars": [
     {
       "jar": "crndisplaynext-0.3.0-alpha.jar",
       "asset": "mods-bac70487a6f36975.jar",
       "sha512": "bac70487a6f36975c440eb0b4757c267bd98d5b3226d5827780d8c3fd16f1e7501c64602757ecad016a0c6afa1330b87b7cf1f1bb4b0706dbe1489eb215b792c"
-    },
-    {
-      "jar": "cupboard-1.21-3.5.jar",
-      "asset": "mods-63a7a4caa08a1216.jar",
-      "sha512": "63a7a4caa08a12163a029dea05617169b32fb3ffff2be72cffe3f1c669a444525d117cd91763036285e560bd26c4fd277cb0c1dfc6f66c9235086c4c4c548bc5"
     },
     {
       "jar": "dungeons-and-taverns-v4.4.4.jar",
@@ -101,44 +162,9 @@
       "sha512": "74075a489fcff3b926cb58a94ee906d47987366a7b3620f6be41b26e0a525e7378ca7e7ca4920d3aecbbf9399c9153a3a3ad7b5923fed10795e2b25215cb948f"
     },
     {
-      "jar": "irons_apothic-2.2.0.jar",
-      "asset": "mods-57b45b36cfc68764.jar",
-      "sha512": "57b45b36cfc68764cc64879a2f732a5448b043f5bd9bd4a340aac78a20c4464c69d723161a87e3f21676b75ee18f34a7ba9eeb19d938f836d9be04cfb742f559"
-    },
-    {
-      "jar": "kotlinforforge-5.11.0-all.jar",
-      "asset": "mods-9f6928c881bf952c.jar",
-      "sha512": "9f6928c881bf952c31b48b3f4d8531a7372ecd66d0f1969c036d03d4c218d3491b08af840af49da2ece49f2b88cc45471e21876ab29935ace46e32823f9767ac"
-    },
-    {
-      "jar": "kubejs-neoforge-2101.7.2-build.368.jar",
-      "asset": "mods-443ddce7c1e4a0dc.jar",
-      "sha512": "443ddce7c1e4a0dc2ed55174610716c5be0c3b375ebaa0ca1f125055e1be1409d85bbd43b9f8bab55baf2db58cefd43a0ca6db33aec908ac94bee2a40b51b6c2"
-    },
-    {
-      "jar": "lionfishapi-2.6.jar",
-      "asset": "mods-87167d2c54f6a553.jar",
-      "sha512": "87167d2c54f6a5539c30ed5ae12cdfe407c608ca32d6b864b27f3d1c994134687b0e4aba42aced0d204fba1d72452906dcc02bb5b17ba9f6e8951834d4758202"
-    },
-    {
       "jar": "railways-0.2.0-beta.2+neoforge-mc1.21.1-local.jar",
       "asset": "mods-d2f078b6a41df4ec.jar",
       "sha512": "d2f078b6a41df4ec1a251c442ee4ef413207b3218289e221372b91748097d5852e3a5957c30e16d9eadfebfcb6846de3d85afe42e13ea32087367cddd54092ac"
-    },
-    {
-      "jar": "smoothchunk-1.21-4.1.jar",
-      "asset": "mods-1027130f7c161d84.jar",
-      "sha512": "1027130f7c161d8402829470701400bbc1fe8a4322dad061d32bbcb4832ef17cac67fb8a83d6a8e26515eaa7c3bf277a42159f997e685260a25a5cfc54a2836a"
-    },
-    {
-      "jar": "structureessentials-1.21.1-4.8.jar",
-      "asset": "mods-91e5bcb3e9ff3b46.jar",
-      "sha512": "91e5bcb3e9ff3b46e81e45b7a241af80302cccb8aa67a9952271849508d16603b1e3420f6ea8bbdcde87f7956eaffc9ffc2fb0d67316ade68344672c071af085"
-    },
-    {
-      "jar": "trade-cycling-neoforge-1.21.1-1.0.18.jar",
-      "asset": "mods-853a9b7efbc4a08e.jar",
-      "sha512": "853a9b7efbc4a08ef4ac90deff3dcf2368eb78b82405f7883e391ca0591077f652ecda470affc208734b5eaebed2c3a0b1c9e8093f88c014aa7a377bc293675f"
     }
   ]
 }

@@ -3,6 +3,10 @@ filename = "ApothicAttributes-1.21.1-2.9.1.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-ed6f589effc5740b.jar"
-hash-format = "sha512"
-hash = "ed6f589effc5740b8335cb600d75c53bc12da9e0fc08780a63ddb273ecd78cd4f6095e7502bd88eb5831a9ba50655d48e30b3b5897454efef327d6b4aceec910"
+hash-format = "sha1"
+hash = "e7f669e1b45d75076200436f37c40a6dd3b6a6ff"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 898963
+file-id = 7445079

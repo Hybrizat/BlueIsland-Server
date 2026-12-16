@@ -65,13 +65,23 @@ def main() -> int:
         for key in ("name", "filename", "download"):
             if key not in meta:
                 fail(f"{rel}: missing required key {key}")
+        if meta.get("side", "both") not in ("both", "client", "server"):
+            fail(f"{rel}: invalid side")
         download = meta.get("download", {})
-        if not any(key in download for key in ("url",)):
-            fail(f"{rel}: missing download.url")
-        if not download.get("url", "").startswith("https://"):
-            fail(f"{rel}: download.url is not https")
-        if download.get("hash-format") != "sha512" or not download.get("hash"):
-            fail(f"{rel}: download hash must be sha512")
+        mode = download.get("mode", "url")
+        if mode == "metadata:curseforge":
+            update = meta.get("update", {}).get("curseforge", {})
+            if not isinstance(update.get("project-id"), int) or not isinstance(update.get("file-id"), int):
+                fail(f"{rel}: CurseForge metadata needs integer project-id and file-id")
+            if download.get("hash-format") not in ("sha1", "md5", "sha256", "sha512") or not download.get("hash"):
+                fail(f"{rel}: CurseForge metadata needs a supported download hash")
+        elif mode in ("", "url"):
+            if not download.get("url", "").startswith("https://"):
+                fail(f"{rel}: download.url is missing or not https")
+            if download.get("hash-format") != "sha512" or not download.get("hash"):
+                fail(f"{rel}: direct download hash must be sha512")
+        else:
+            fail(f"{rel}: unsupported download mode {mode!r}")
 
     actual = {str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "mods").glob("*.pw.toml")}
     for extra in sorted(actual - indexed):

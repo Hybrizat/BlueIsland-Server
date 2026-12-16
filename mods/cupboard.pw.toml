@@ -1,8 +1,12 @@
-name = "Cupboard mod"
+name = "Cupboard"
 filename = "cupboard-1.21-3.5.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-63a7a4caa08a1216.jar"
-hash-format = "sha512"
-hash = "63a7a4caa08a12163a029dea05617169b32fb3ffff2be72cffe3f1c669a444525d117cd91763036285e560bd26c4fd277cb0c1dfc6f66c9235086c4c4c548bc5"
+hash-format = "sha1"
+hash = "e5f55c8f9d172048fe6f8b919cda1dbe3cbfbc70"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 326652
+file-id = 7746488

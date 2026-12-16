@@ -3,6 +3,10 @@ filename = "coroutil-neoforge-1.21.0-1.3.9.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-302ef8483df9af75.jar"
-hash-format = "sha512"
-hash = "302ef8483df9af7547613be9f0b82606b7d2a42ea8b94c18dc1ed8ca040ba91f761ca0b195d2db8ac0972de30dbe2294508c47efc0d1a8f1805dd36402b5bb38"
+hash-format = "sha1"
+hash = "0f5a6309ce8394721b97740e6f3e45665f13b8de"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 237749
+file-id = 7796187

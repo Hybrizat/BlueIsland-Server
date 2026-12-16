@@ -1,8 +1,12 @@
-name = "lionfishapi"
+name = "Lionfish API"
 filename = "lionfishapi-2.6.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-87167d2c54f6a553.jar"
-hash-format = "sha512"
-hash = "87167d2c54f6a5539c30ed5ae12cdfe407c608ca32d6b864b27f3d1c994134687b0e4aba42aced0d204fba1d72452906dcc02bb5b17ba9f6e8951834d4758202"
+hash-format = "sha1"
+hash = "3d9059ea05839e0daab926848d91ecb14ca5a4d4"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 1001614
+file-id = 6168249

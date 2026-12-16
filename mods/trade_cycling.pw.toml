@@ -3,6 +3,10 @@ filename = "trade-cycling-neoforge-1.21.1-1.0.18.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-853a9b7efbc4a08e.jar"
-hash-format = "sha512"
-hash = "853a9b7efbc4a08ef4ac90deff3dcf2368eb78b82405f7883e391ca0591077f652ecda470affc208734b5eaebed2c3a0b1c9e8093f88c014aa7a377bc293675f"
+hash-format = "sha1"
+hash = "f0c95fb82f68f2c7402e0615a5d241e6097920cf"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 570431
+file-id = 6497876

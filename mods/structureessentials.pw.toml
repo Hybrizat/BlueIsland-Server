@@ -1,8 +1,12 @@
-name = "Structure Essentials mod"
+name = "Structure Essentials"
 filename = "structureessentials-1.21.1-4.8.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-91e5bcb3e9ff3b46.jar"
-hash-format = "sha512"
-hash = "91e5bcb3e9ff3b46e81e45b7a241af80302cccb8aa67a9952271849508d16603b1e3420f6ea8bbdcde87f7956eaffc9ffc2fb0d67316ade68344672c071af085"
+hash-format = "sha1"
+hash = "79f88be6fa9d56cf4b13dca68efc46872d54c391"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 832882
+file-id = 6732857

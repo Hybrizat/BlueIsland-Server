@@ -3,6 +3,10 @@ filename = "ApothicEnchanting-1.21.1-1.5.3.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-d79d06015f728dd3.jar"
-hash-format = "sha512"
-hash = "d79d06015f728dd3da8d3d97cd196759850d18f5c883e7da41823a18713437d869b20ff65cdd4083b3088d9e18cdb7f4947b3ca63fcc9966329df329d9cc2d4b"
+hash-format = "sha1"
+hash = "751276a13db49a5f2202e50715b8864f5ae40cb6"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 1063926
+file-id = 8107222

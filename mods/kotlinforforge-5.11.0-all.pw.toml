@@ -1,8 +1,12 @@
-name = "kotlinforforge-5.11.0-all"
+name = "Kotlin for Forge"
 filename = "kotlinforforge-5.11.0-all.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-9f6928c881bf952c.jar"
-hash-format = "sha512"
-hash = "9f6928c881bf952c31b48b3f4d8531a7372ecd66d0f1969c036d03d4c218d3491b08af840af49da2ece49f2b88cc45471e21876ab29935ace46e32823f9767ac"
+hash-format = "sha1"
+hash = "a8b9f1233336ca9fe4702bc2cc5a6f97ad5e3b65"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 351264
+file-id = 7471280

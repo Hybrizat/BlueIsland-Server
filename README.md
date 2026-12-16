@@ -14,7 +14,7 @@ Minecraft **1.21.1** / **NeoForge 21.1.219** 的服务端模组同步包。
 https://hybrizat.github.io/BlueIsland-Server/pack.toml
 ```
 
-当前清单基于 **2026-12-15 22:30** 导出的服务端模组压缩包生成：213 个 jar，自动跳过 1 个旧版本重复（车万女仆：万法皆通的 1.7.0，保留 1.8.1），得到 **212 个唯一模组**。其中 187 个按 SHA-512 在 Modrinth 精确匹配，25 个不在 Modrinth 的 jar 放在本仓库的 `mods` Release 中（明细见 `tools/last-build.json`）。
+当前清单基于 **2026-12-15 22:30** 导出的服务端模组压缩包生成：213 个 jar，自动跳过 1 个旧版本重复（车万女仆：万法皆通的 1.7.0，保留 1.8.1），得到 **212 个唯一模组**。来源优先级为 Modrinth → CurseForge → GitHub Release：187 个按 SHA-512 在 Modrinth 精确匹配，22 个通过 CurseForge 指纹匹配，剩余 3 个放在本仓库的 `mods` Release 中（明细见 `tools/last-build.json`）。
 
 ---
 
@@ -93,12 +93,13 @@ java -jar packwiz-installer-bootstrap.jar --bootstrap-no-update \
 
 - Python 3.11+（用到标准库 `tomllib`）
 - [GitHub CLI](https://cli.github.com/)：`gh auth login` 登录有本仓库写权限的账号
+- CurseForge API key：从 <https://console.curseforge.com/> 免费申请，配置为本机环境变量 `CURSEFORGE_API_KEY`。没有 key 时脚本会跳过 CurseForge 回退，仍然可以只靠 Modrinth + GitHub Release 构建。
 - 当前服务器导出的 `mods` 文件夹
 
 ### 更新
 
 ```powershell
-# 把服务器 mods 作为基准，重建清单；不在 Modrinth 的新 jar 自动上传到 mods Release
+# 把服务器 mods 作为基准，重建清单；Modrinth 找不到的先查 CurseForge，仍未匹配的才上传到 Release
 python tools/build_pack.py --mods-dir "D:\minecraft-server\mods" --upload-assets
 
 # 校验 pack.toml → index.toml → 元数据 的哈希链
@@ -112,7 +113,8 @@ git push
 说明：
 
 - 脚本会按 jar 的 SHA-512 在 Modrinth 精确查询；如果能匹配到完全相同的文件，就使用 Modrinth CDN 的固定版本元数据。
-- 匹配不到的 jar 上传到本仓库 `mods` Release，文件名是 `mods-<sha512前16位>.jar`，旧清单仍然能下载到对应版本；不会覆盖历史文件。
+- Modrinth 匹配不到的 jar 会按 CurseForge 指纹（对原始 jar 去掉 `TAB/LF/CR/空格` 后做 MurmurHash2）查询 CurseForge API。匹配成功后还会用 SHA-1 校验文件内容，并检查该文件是否存在 `downloadUrl`：存在才写成 `mode = "metadata:curseforge"`，由 packwiz-installer 在玩家安装时向 CurseForge 解析下载地址。
+- 作者禁止 API 下载的 CurseForge 模组、指纹匹配失败的自建 jar，才上传到本仓库 `mods` Release，文件名是 `mods-<sha512前16位>.jar`，旧清单仍然能下载到对应版本；不会覆盖历史文件。
 - 如果服务器 `mods` 文件夹里出现重复项，脚本会自动保留一个：
   - 字节完全相同的副本，保留不带 `[中文名]` 前缀的那个；
   - 同一 modId 的多个版本，保留版本号更高（相同则取修改时间更新）的那个。
@@ -122,6 +124,14 @@ git push
 - **不要**在仓库里运行 `packwiz update --all` 后直接提交：那会把模组升到 Modrinth 最新版，可能和服务器不一致。这个仓库的“最新 = 服务器正在用的版本”，以 `build_pack.py` 的结果为准。
 - 每次 push 后 GitHub Actions 会运行 `tools/verify_pack.py` 检查哈希链。
 - GitHub Pages 从 `main` 分支根目录发布；push 后通常 1 分钟内生效。
+
+### 来源回退说明
+
+- **Modrinth 优先**：精确 SHA-512 命中时，玩家从 Modrinth CDN 下载。
+- **CurseForge 其次**：设置 `CURSEFORGE_API_KEY` 后，构建脚本会用指纹查询未命中的 jar；当前 25 个未命中 Modrinth 的 jar 中有 22 个可以这样匹配且允许 API 下载。玩家端安装器会自行解析 CurseForge 下载地址，**玩家不需要 CurseForge API key**。
+- **GitHub Release 兜底**：当前仍有 3 个 jar 走 Release，分别是 `crndisplaynext-0.3.0-alpha.jar`、`dungeons-and-taverns-v4.4.4.jar`、`railways-0.2.0-beta.2+neoforge-mc1.21.1-local.jar`。
+- CurseForge 不提供客户端/服务端 `side` 信息，所以 CurseForge 匹配的模组按 `both` 处理；当前这 22 个原本就都是双端模组。之后的客户端专用模组排除仍按 modId/文件名规则处理。
+- 需要临时关闭 CurseForge 回退时传 `--no-curseforge`。API key 只从环境变量读取，不会写入仓库或 `last-build.json`。
 
 ### 排除客户端专用辅助模组
 
@@ -147,14 +157,14 @@ schematica
 ```
 pack.toml                 # 清单入口，记录 index 哈希和 MC/NeoForge 版本
 index.toml                # 所有受管文件的路径 + SHA-512 + 元数据标记
-mods/*.pw.toml            # 每个模组的下载地址、哈希、side、Modrinth 更新信息
+mods/*.pw.toml            # 每个模组的下载地址或 CurseForge project/file ID、哈希、side
 template/BlueIsland-Server-prism.zip  # Prism 实例模板（含两个 packwiz installer jar）
 server/sync-mods.bat      # 服务端启动前同步脚本
-tools/build_pack.py       # 从服务器 mods 目录重建清单/上传 jar
+tools/build_pack.py       # 从服务器 mods 目录重建清单（Modrinth → CurseForge → Release）
 tools/exclude-mods.txt    # 客户端专用工具排除表
 tools/make_template.py    # 重新生成 Prism 模板（MC/加载器变化时才需要）
 tools/verify_pack.py      # 哈希链校验（CI 也会跑）
-tools/last-build.json     # 最近一次构建的统计、排除和去重记录
+tools/last-build.json     # 最近一次构建的统计、来源映射、排除和去重记录
 ```
 
 ### 服务端同步（可选）
@@ -184,7 +194,9 @@ gh release upload mods template/BlueIsland-Server-prism.zip --clobber
 
 ### 关于 Release 里的 jar
 
-25 个不在 Modrinth 的 jar（包括本服的 `Railways` 本地产物、`CRN Display Native Extended`、`通达铁路`、部分 CurseForge 模组）必须由本仓库 Release 提供，才能做到精确版本对齐。仓库是公开的，这些 jar 对所有人可见可下载；继续使用前请自行确认相关模组的许可证/分发条款允许这样分发。若某个模组不允许再分发，需要从清单中移除并让玩家单独安装——这会破坏完全一键更新，建议优先寻找允许分发的来源或 Modrinth 上的同版本文件。
+当前清单只有 3 个 jar 仍由本仓库 Release 提供（`CRN Display Native Extended`、`Dungeons and Taverns`、`Railways` 本地版）。另外 22 个此前放在 Release 的 jar 已通过 CurseForge 指纹回退迁移到 CurseForge 来源；它们的旧 Release 资产仍保留，以便旧清单/回滚时仍能下载，但新清单不再引用它们。
+
+仓库是公开的，Release 中的 jar 对所有人可见可下载；继续使用前请自行确认相关模组的许可证/分发条款允许这样分发。若某个模组不允许再分发，需要从清单中移除并让玩家单独安装——这会破坏完全一键更新，建议优先寻找允许分发的来源或 Modrinth/CurseForge 上的同版本文件。
 
 ---
 

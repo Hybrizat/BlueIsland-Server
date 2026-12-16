@@ -1,8 +1,12 @@
-name = "TongDaRailway"
+name = "TongDa Railway"
 filename = "[通达铁路] tongdarailway-1.0.1+mc21.1.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-011eebbb75a38972.jar"
-hash-format = "sha512"
-hash = "011eebbb75a38972e30a725bb9cb1411b338cf106f9e6e6bba39b904aa15f8bd6b6ccab7876d8852fb14db01da412fe76c5ad7b8b12a0a3ad82229fc233ffb8c"
+hash-format = "sha1"
+hash = "97eef55892a2c1957f314d03e3d244e94ed510b2"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 1381363
+file-id = 7553971

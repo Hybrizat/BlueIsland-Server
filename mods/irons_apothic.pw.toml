@@ -1,8 +1,12 @@
-name = "Iron's Apothic"
+name = "Apotheosis x Iron's Spellbooks Compat"
 filename = "irons_apothic-2.2.0.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-57b45b36cfc68764.jar"
-hash-format = "sha512"
-hash = "57b45b36cfc68764cc64879a2f732a5448b043f5bd9bd4a340aac78a20c4464c69d723161a87e3f21676b75ee18f34a7ba9eeb19d938f836d9be04cfb742f559"
+hash-format = "sha1"
+hash = "25292e52346f0cd4f27fe8e820789f6eb6a1c9dd"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 1244863
+file-id = 8048938

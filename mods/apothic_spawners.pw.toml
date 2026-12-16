@@ -3,6 +3,10 @@ filename = "ApothicSpawners-1.21.1-1.3.4.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Hybrizat/BlueIsland-Server/releases/download/mods/mods-adea2019da25433a.jar"
-hash-format = "sha512"
-hash = "adea2019da25433a88136de4bca2e6d6ba57bf4a0d44033d7a37fa00364e5fc036b95966653b089b6d248f0d3aa1aa5ecbb4f13255637093c43286e7e384e134"
+hash-format = "sha1"
+hash = "26d701238bdb76a497a64f588409419ad067e557"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 986583
+file-id = 7492121

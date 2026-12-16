@@ -1,13 +1,13 @@
 name = "BlueIsland-Server"
 author = "Hybrizat"
-version = "2026.12.15"
+version = "2026.12.16"
 pack-format = "packwiz:1.1.0"
 description = "BlueIsland-Server - Minecraft 1.21.1 / NeoForge 21.1.219 server modpack, synced with packwiz."
 
 [index]
 file = "index.toml"
 hash-format = "sha512"
-hash = "a52271b831000bf476f7793ec49f2a91bc7262f72fff83b4803ac4252356b7683b3636abb9a04ea32c11f87c57c5daceff6b4ae5d40785a4b1301e3d0186671f"
+hash = "14cf52246e1bd03187cd880a54cf8211a17cd2bb39bcdec696037d86ed21b849a9c369677ca95537d4af7ac3ebd082f0d5d63dfa1f51dbb24ee4aa81c6040377"
 
 [versions]
 minecraft = "1.21.1"

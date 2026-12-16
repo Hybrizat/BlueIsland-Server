@@ -4,7 +4,10 @@
 The pack mirrors the server's exact jars:
   * jars that are byte-identical to a published Modrinth file are downloaded
     from Modrinth's CDN (and carry Modrinth update metadata);
-  * every other jar is uploaded to the GitHub release named by
+  * jars not on Modrinth are looked up on CurseForge by their CurseForge
+    fingerprint (when CURSEFORGE_API_KEY is set) and use packwiz's
+    "metadata:curseforge" mode when the exact file is API-downloadable;
+  * every still-unmatched jar is uploaded to the GitHub release named by
     --release-tag (default: mods) under a hash-based asset name and referenced
     by its release URL;
   * jars matching a line in tools/exclude-mods.txt are skipped (case-insensitive
@@ -26,6 +29,7 @@ import sys
 import tempfile
 import tomllib
 import urllib.parse
+import urllib.error
 import urllib.request
 import zipfile
 from collections import defaultdict
@@ -39,6 +43,7 @@ except Exception:
     pass
 
 MODRINTH_API = "https://api.modrinth.com/v2"
+CURSEFORGE_API = "https://api.curseforge.com"
 USER_AGENT = "blueisland-server-build/1.0 (+https://github.com/Hybrizat/BlueIsland-Server)"
 DEFAULT_OWNER = "Hybrizat"
 DEFAULT_REPO = "BlueIsland-Server"
@@ -87,6 +92,78 @@ def http_json(url: str, payload=None, timeout: int = 120):
                                  method="POST" if data is not None else "GET")
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.load(r)
+
+
+def curseforge_api_key() -> str:
+    return (os.environ.get("CURSEFORGE_API_KEY") or os.environ.get("CF_API_KEY") or "").strip()
+
+
+def curseforge_request(path: str, payload=None, api_key: str = "", timeout: int = 120):
+    data = None
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+        "X-API-Key": api_key,
+    }
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(CURSEFORGE_API + path, data=data, headers=headers,
+                                 method="POST" if data is not None else "GET")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as exc:
+        detail = ""
+        try:
+            detail = exc.read().decode("utf-8", "replace")[:300]
+        except Exception:
+            pass
+        raise RuntimeError(f"CurseForge API {path} failed: HTTP {exc.code} {detail}") from exc
+
+
+def sha1_file(path: Path) -> str:
+    h = hashlib.sha1()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def murmur2_32(data: bytes, seed: int = 1) -> int:
+    """MurmurHash2 (32-bit) as used by CurseForge fingerprints."""
+    m = 0x5BD1E995
+    r = 24
+    length = len(data)
+    h = (seed ^ length) & 0xFFFFFFFF
+    i = 0
+    remaining = length
+    while remaining >= 4:
+        k = int.from_bytes(data[i:i + 4], "little")
+        k = (k * m) & 0xFFFFFFFF
+        k ^= k >> r
+        k = (k * m) & 0xFFFFFFFF
+        h = (h * m) & 0xFFFFFFFF
+        h ^= k
+        i += 4
+        remaining -= 4
+    if remaining == 3:
+        h ^= data[i + 2] << 16
+    if remaining >= 2:
+        h ^= data[i + 1] << 8
+    if remaining >= 1:
+        h ^= data[i]
+        h = (h * m) & 0xFFFFFFFF
+    h ^= h >> 13
+    h = (h * m) & 0xFFFFFFFF
+    h ^= h >> 15
+    return h & 0xFFFFFFFF
+
+
+def curseforge_fingerprint(path: Path) -> int:
+    # CurseForge strips TAB, LF, CR and spaces from the raw file before hashing.
+    data = path.read_bytes().translate(None, b"\t\n\r ")
+    return murmur2_32(data, 1)
 
 
 def read_jar_metadata(path: Path) -> dict:
@@ -175,6 +252,83 @@ def dedupe(records: list[dict]) -> tuple[list[dict], list[dict]]:
     return kept, dropped
 
 
+def resolve_curseforge(records: list[dict], api_key: str) -> list[dict]:
+    """Attach CurseForge metadata to jars not matched on Modrinth.
+
+    Returns a list of jars that had a CurseForge fingerprint match but could
+    not be used (SHA-1 mismatch or the author disabled API downloads).
+    """
+    pending = [rec for rec in records if not rec.get("modrinth")]
+    if not pending:
+        return []
+    for rec in pending:
+        rec["curseforge_fingerprint"] = curseforge_fingerprint(rec["path"])
+
+    matches: dict[int, tuple[int | None, dict]] = {}
+    for i in range(0, len(pending), 500):
+        batch = pending[i:i + 500]
+        response = curseforge_request(
+            "/v1/fingerprints",
+            {"fingerprints": [rec["curseforge_fingerprint"] for rec in batch]},
+            api_key,
+        )
+        for match in response.get("data", {}).get("exactMatches", []):
+            file_info = match.get("file") or {}
+            fingerprint = file_info.get("fileFingerprint")
+            if fingerprint is not None:
+                matches[fingerprint] = (match.get("id"), file_info)
+    print(f"  CurseForge fingerprint matches: {len(matches)} of {len(pending)}")
+
+    file_ids = sorted({info.get("id") for _, info in matches.values() if info.get("id")})
+    file_infos: dict[int, dict] = {}
+    for i in range(0, len(file_ids), 100):
+        response = curseforge_request("/v1/mods/files", {"fileIds": file_ids[i:i + 100]}, api_key)
+        for info in response.get("data", []):
+            file_infos[info.get("id")] = info
+
+    candidates = []
+    skipped = []
+    for rec in pending:
+        match = matches.get(rec["curseforge_fingerprint"])
+        if not match:
+            continue
+        mod_id, basic_file = match
+        file_id = basic_file.get("id")
+        info = file_infos.get(file_id, basic_file)
+        if not file_id or not info:
+            continue
+        sha1 = next(
+            (h.get("value") for h in info.get("hashes", []) if h.get("algo") == 1),
+            None,
+        )
+        if not sha1 or sha1.lower() != sha1_file(rec["path"]):
+            skipped.append({"jar": rec["jar"], "reason": "CurseForge SHA-1 mismatch"})
+            continue
+        if not info.get("downloadUrl"):
+            skipped.append({"jar": rec["jar"], "reason": "CurseForge author disabled API downloads"})
+            continue
+        candidates.append((rec, info, mod_id or info.get("modId")))
+
+    mod_ids = sorted({mod_id for _, _, mod_id in candidates if mod_id})
+    mod_infos: dict[int, dict] = {}
+    for i in range(0, len(mod_ids), 100):
+        response = curseforge_request("/v1/mods", {"modIds": mod_ids[i:i + 100]}, api_key)
+        for info in response.get("data", []):
+            mod_infos[info.get("id")] = info
+
+    for rec, info, mod_id in candidates:
+        mod = mod_infos.get(mod_id, {})
+        sha1 = next(h["value"] for h in info.get("hashes", []) if h.get("algo") == 1)
+        rec["curseforge"] = {
+            "project_id": mod_id,
+            "file_id": info.get("id"),
+            "title": mod.get("name") or rec.get("displayName") or rec["jar"][:-4],
+            "sha1": sha1,
+        }
+    print(f"  CurseForge usable files: {len(candidates)}")
+    return skipped
+
+
 def sanitize_slug(value: str) -> str:
     value = (value or "").strip().lower()
     value = re.sub(r"[^a-z0-9._-]+", "-", value)
@@ -220,6 +374,24 @@ def write_metadata(repo_dir: Path, rec: dict, used_names: set[str],
             "[update.modrinth]",
             f"mod-id = {toml_string(modrinth['project_id'])}",
             f"version = {toml_string(modrinth['version_id'])}",
+            "",
+        ]
+    elif rec.get("curseforge"):
+        curseforge = rec["curseforge"]
+        display_name = curseforge.get("title") or rec.get("displayName") or rec["primaryModId"] or name
+        lines = [
+            f"name = {toml_string(display_name)}",
+            f"filename = {toml_string(rec['jar'])}",
+            'side = "both"',
+            "",
+            "[download]",
+            'hash-format = "sha1"',
+            f"hash = {toml_string(curseforge['sha1'])}",
+            'mode = "metadata:curseforge"',
+            "",
+            "[update.curseforge]",
+            f"project-id = {curseforge['project_id']}",
+            f"file-id = {curseforge['file_id']}",
             "",
         ]
     else:
@@ -353,7 +525,6 @@ def build(args) -> None:
         for project in http_json(url):
             projects[project["id"]] = project
 
-    side_counts = defaultdict(int)
     for rec in selected:
         version = resolved.get(rec["sha512"])
         file_info = None
@@ -384,9 +555,29 @@ def build(args) -> None:
                     "sha512": file_info["hashes"]["sha512"],
                 },
             }
-            side_counts[side] += 1
+
+    cf_key = "" if args.no_curseforge else curseforge_api_key()
+    cf_skipped = []
+    if cf_key:
+        print("Looking up jars not found on Modrinth at CurseForge ...")
+        try:
+            cf_skipped = resolve_curseforge(selected, cf_key)
+        except Exception as exc:
+            print(f"WARNING: CurseForge lookup failed; unmatched jars will use GitHub releases: {exc}")
+            cf_skipped = []
+    else:
+        print("CURSEFORGE_API_KEY not set; skipping CurseForge fallback.")
+    for item in cf_skipped:
+        print(f"  - CurseForge not used for {item['jar']}: {item['reason']}")
+
+    side_counts = defaultdict(int)
+    for rec in selected:
+        if rec.get("modrinth"):
+            side_counts[rec["modrinth"]["side"]] += 1
         else:
-            side_counts["hosted"] += 1
+            # CurseForge has no client/server side metadata and hosted jars
+            # are custom files, so both default to "both".
+            side_counts["both"] += 1
 
     # Rebuild metadata from scratch so removed mods disappear from the index.
     mods_out = repo_dir / "mods"
@@ -439,9 +630,11 @@ def build(args) -> None:
     ]
     (repo_dir / "pack.toml").write_text("\n".join(pack_lines), encoding="utf-8", newline="\n")
 
-    matched = len(selected) - len(assets)
+    matched_modrinth = sum(1 for rec in selected if rec.get("modrinth"))
+    matched_curseforge = sum(1 for rec in selected if rec.get("curseforge"))
     print()
-    print(f"Done: {len(selected)} mods, {matched} from Modrinth, {len(assets)} hosted on GitHub releases, "
+    print(f"Done: {len(selected)} mods - {matched_modrinth} from Modrinth, "
+          f"{matched_curseforge} from CurseForge, {len(assets)} hosted on GitHub releases, "
           f"{len(excluded)} jar(s) excluded by policy.")
     print("Sides:", ", ".join(f"{k}={v}" for k, v in sorted(side_counts.items())))
     print("Hosted jars:")
@@ -457,7 +650,8 @@ def build(args) -> None:
         "source_mods_dir": mods_dir.name,
         "exclude_file": exclude_path.name if exclude_path else None,
         "selected": len(selected),
-        "matched_modrinth": matched,
+        "matched_modrinth": matched_modrinth,
+        "matched_curseforge": matched_curseforge,
         "hosted": len(assets),
         "excluded": [
             {
@@ -473,6 +667,16 @@ def build(args) -> None:
             {"jar": r["jar"], "version": r["version"], "sha512": r["sha512"], "reason": r["reason"]}
             for r in dropped
         ],
+        "curseforge_jars": [
+            {
+                "jar": r["jar"],
+                "project_id": r["curseforge"]["project_id"],
+                "file_id": r["curseforge"]["file_id"],
+                "sha1": r["curseforge"]["sha1"],
+            }
+            for r in selected if r.get("curseforge")
+        ],
+        "curseforge_skipped": cf_skipped,
         "hosted_jars": [
             {"jar": r["jar"], "asset": r["assetName"], "sha512": r["sha512"]}
             for r in selected if r.get("assetName")
@@ -501,6 +705,8 @@ def main() -> None:
     parser.add_argument("--version", default=None)
     parser.add_argument("--upload-assets", action="store_true",
                         help="upload missing hosted jars to the GitHub release via gh")
+    parser.add_argument("--no-curseforge", action="store_true",
+                        help="skip the CurseForge fallback even when CURSEFORGE_API_KEY is set")
     args = parser.parse_args()
     build(args)
 
