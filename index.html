@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlueIsland 玩家整合包 · Minecraft 1.21.1 / NeoForge</title>
+  <meta name="description" content="BlueIsland 玩家整合包：面向 Minecraft 1.21.1 / NeoForge 的 Prism Launcher 实例。212 个模组，首次导入后每次启动自动与服务端同步。">
+  <meta name="theme-color" content="#071d2f">
+  <link rel="canonical" href="https://hybrizat.github.io/BlueIsland-Server/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BlueIsland">
+  <meta property="og:title" content="BlueIsland 玩家整合包">
+  <meta property="og:description" content="装好一次，直接上岛。Prism 一键导入，212 个模组自动与服务端同步。">
+  <meta property="og:url" content="https://hybrizat.github.io/BlueIsland-Server/">
+  <meta property="og:image" content="https://hybrizat.github.io/BlueIsland-Server/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BlueIsland 玩家整合包">
+  <meta name="twitter:description" content="装好一次，直接上岛。Prism 一键导入，212 个模组自动与服务端同步。">
+  <meta name="twitter:image" content="https://hybrizat.github.io/BlueIsland-Server/assets/og-cover.png">
+
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-sync" viewBox="0 0 24 24">
+      <path d="M20 7v5h-5"/>
+      <path d="M4 17v-5h5"/>
+      <path d="M6.1 9.2A7 7 0 0 1 19.4 12"/>
+      <path d="M17.9 14.8A7 7 0 0 1 4.6 12"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+      <path d="m3 12 9 5 9-5"/>
+      <path d="m3 16 9 5 9-5"/>
+    </symbol>
+    <symbol id="i-package" viewBox="0 0 24 24">
+      <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/>
+      <path d="m4 7.5 8 4.5 8-4.5"/>
+      <path d="M12 12v9"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 19 6v5c0 4.6-2.8 8.1-7 10-4.2-1.9-7-5.4-7-10V6l7-3Z"/>
+      <path d="m9 12 2 2 4-4"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3v12"/>
+      <path d="m7 11 5 5 5-5"/>
+      <path d="M4 20h16"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 4v15"/>
+      <path d="m6 13 6 6 6-6"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M4 12h15"/>
+      <path d="m13 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path d="M14 4h6v6"/>
+      <path d="M20 4 10 14"/>
+      <path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="11" height="11" rx="2"/>
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6 18 18M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.3 11.3 0 0 0-3.57 22.02c.56.1.77-.24.77-.54v-2.1c-3.15.69-3.81-1.34-3.81-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.23.44-2.24 1.17-3.03-.12-.29-.51-1.44.11-3 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.66 0c2.16-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.71.12 3 .73.79 1.17 1.8 1.17 3.03 0 4.35-2.65 5.3-5.17 5.59.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="i-rail" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="14" height="15" rx="4"/>
+      <path d="M8 7h8M8 11h8M8 15h8"/>
+      <path d="m8 18-3 3M16 18l3 3"/>
+    </symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24">
+      <rect x="7" y="7" width="10" height="10" rx="2"/>
+      <path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="m12 3 2.2 6.1L20 11l-5.8 1.9L12 19l-2.2-6.1L4 11l5.8-1.9L12 3Z"/>
+      <path d="m19 16 .7 2.1L22 19l-2.3.9L19 22l-.7-2.1L16 19l2.3-.9L19 16Z"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="m3 11 9-8 9 8"/>
+      <path d="M5 10v10h14V10"/>
+      <path d="M9 20v-6h6v6"/>
+    </symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="BlueIsland 首页">
+        <img src="assets/logo-mark.svg" width="36" height="36" alt="">
+        <span class="brand-name">BlueIsland</span>
+        <span class="brand-tag">PLAYER PACK</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开导航">
+        <svg class="icon nav-icon-open" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <svg class="icon nav-icon-close" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#features">为什么用它</a>
+        <a href="#install">安装步骤</a>
+        <a href="#mods">模组内容</a>
+        <a href="#faq">常见问题</a>
+        <a class="nav-github" href="https://github.com/Hybrizat/BlueIsland-Server" target="_blank" rel="noopener">
+          <svg class="icon icon-solid" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn btn-primary btn-small nav-download" href="template/BlueIsland-Server-prism.zip" download>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>
+          下载模板
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>BlueIsland</span>
+            <span class="eyebrow-sep">·</span>
+            <span class="eyebrow-optional">Player Pack</span>
+            <span class="eyebrow-sep eyebrow-optional">·</span>
+            <span>Minecraft 1.21.1</span>
+          </p>
+          <h1 id="hero-title">装好一次，<span class="accent">直接上岛。</span></h1>
+          <p class="hero-lead">蓝岛玩家整合包，把 <strong data-mod-count>212</strong> 个模组、服务端版本和自动更新收进一个 Prism 实例。导入一次模板，之后每次点启动都会自动对齐。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="template/BlueIsland-Server-prism.zip" download>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>
+              下载实例模板
+            </a>
+            <a class="btn btn-ghost btn-large" href="#install">
+              查看安装步骤
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+            </a>
+          </div>
+          <ul class="hero-points" aria-label="核心特点">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>支持 Prism Launcher</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>首次启动自动补齐模组</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>之后只下载变化</li>
+          </ul>
+          <p class="hero-meta">当前清单 <strong data-pack-version>2026.12.16</strong><span class="meta-divider" aria-hidden="true"></span>运行环境 Java 21</p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <div class="float-chip float-chip-sync">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#i-sync"></use></svg>
+            启动前自动同步
+          </div>
+          <div class="pass-card">
+            <div class="pass-head">
+              <span>Island Pass</span>
+              <span class="pass-code">BLI · 1.21.1</span>
+            </div>
+            <div class="pass-body">
+              <div class="pass-identity">
+                <img src="assets/logo-mark.svg" width="54" height="54" alt="">
+                <div>
+                  <p class="pass-name">BlueIsland-Server</p>
+                  <p class="pass-sub">Minecraft 1.21.1 · NeoForge</p>
+                </div>
+              </div>
+              <span class="pass-ready"><span class="live-dot"></span>清单就绪</span>
+            </div>
+            <div class="pass-rule"></div>
+            <dl class="pass-stats">
+              <div>
+                <dt>受管模组</dt>
+                <dd data-mod-count>212</dd>
+              </div>
+              <div>
+                <dt>同步时机</dt>
+                <dd>启动前</dd>
+              </div>
+              <div>
+                <dt>更新方式</dt>
+                <dd>增量</dd>
+              </div>
+            </dl>
+            <div class="pass-action">
+              <span class="pass-play">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7-11-7Z"></path></svg>
+              </span>
+              <span>
+                <strong>启动游戏</strong>
+                <small>Prism 会先完成同步</small>
+              </span>
+            </div>
+            <div class="pass-foot">
+              <span>Java 21</span>
+              <span>首次约 600 MB</span>
+            </div>
+          </div>
+          <div class="float-chip float-chip-keep">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#i-package"></use></svg>
+            保留自装模组
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <p class="kicker">WHY THIS PACK</p>
+          <h2 id="features-title">把版本对齐这件事，<br>交给清单。</h2>
+          <p class="lead">你负责玩，BlueIsland 负责让服务端和客户端始终使用同一套模组。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"></use></svg></div>
+            <h3>一份清单，两端一致</h3>
+            <p>客户端与服务端由同一份 packwiz 清单驱动，模组版本被精确固定，不靠手动对表。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sync"></use></svg></div>
+            <h3>每次启动，自动对齐</h3>
+            <p>Prism 在启动前检查更新，只下载新增或变化的文件，不需要重新导入模板。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-package"></use></svg></div>
+            <h3>自己的模组装得住</h3>
+            <p>只管理清单里的模组；你额外装入的客户端模组和设置不会被清理。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+            <h3>少一点版本事故</h3>
+            <p>移除或换名的旧文件会被同步清理，避免残留旧 jar 导致进服失败。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section install" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">GET STARTED</p>
+          <h2 id="install-title">三步，把岛装进 Prism。</h2>
+          <p class="lead">只有第一次需要导入；之后每次点启动，安装器都会在游戏前完成同步。</p>
+        </div>
+
+        <div class="install-layout">
+          <ol class="step-list">
+            <li class="step">
+              <span class="step-number" aria-hidden="true">01</span>
+              <div class="step-content">
+                <h3>准备 Prism Launcher 和 Java 21</h3>
+                <p>安装 Prism Launcher。如果电脑里还没有 Java 21，Prism 启动时会提示你选择。</p>
+                <a class="inline-link" href="https://prismlauncher.org/download/" target="_blank" rel="noopener">
+                  获取 Prism Launcher
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"></use></svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="step">
+              <span class="step-number" aria-hidden="true">02</span>
+              <div class="step-content">
+                <h3>下载模板，导入一个新实例</h3>
+                <p>下载实例模板，然后在 Prism 中依次选择：</p>
+                <div class="ui-path" aria-label="Prism 操作路径">
+                  <span>添加实例</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                  <span>导入</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                  <span>选择模板 ZIP</span>
+                </div>
+                <p class="step-note">模板内已经配置好 Minecraft 1.21.1、NeoForge 和 packwiz 安装器。</p>
+                <div class="step-actions">
+                  <a class="btn btn-primary" href="template/BlueIsland-Server-prism.zip" download>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>
+                    下载 BlueIsland 实例模板
+                  </a>
+                  <span class="step-file">BlueIsland-Server-prism.zip · 约 3.8 MB</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="step">
+              <span class="step-number" aria-hidden="true">03</span>
+              <div class="step-content">
+                <h3>启动，剩下的交给安装器</h3>
+                <p>第一次启动会自动下载约 600 MB 模组，视网络情况需要几分钟。完成后游戏会直接打开；以后再启动只同步差异。</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="prep-card" aria-label="开始前准备">
+            <p class="kicker kicker-light">CHECKLIST</p>
+            <h3>开始前，确认三件事</h3>
+            <ul class="checklist">
+              <li>
+                <span class="check-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                <span><strong>Prism Launcher</strong><small>已安装并可正常启动</small></span>
+              </li>
+              <li>
+                <span class="check-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                <span><strong>Java 21</strong><small>在 Prism 中选中 Java 21</small></span>
+              </li>
+              <li>
+                <span class="check-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                <span><strong>网络连接</strong><small>首次需下载约 600 MB 模组</small></span>
+              </li>
+            </ul>
+            <dl class="prep-meta">
+              <div><dt>适用版本</dt><dd>Minecraft 1.21.1</dd></div>
+              <div><dt>加载器</dt><dd>NeoForge</dd></div>
+              <div><dt>当前清单</dt><dd data-pack-version>2026.12.16</dd></div>
+            </dl>
+            <a class="prep-link" href="https://prismlauncher.org/download/" target="_blank" rel="noopener">
+              前往 Prism Launcher 官网
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+          </aside>
+        </div>
+
+        <div class="migration-card" id="migrate">
+          <div class="migration-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#i-sync"></use></svg>
+          </div>
+          <div class="migration-main">
+            <span class="tag">旧实例迁移</span>
+            <h3>已经导入过旧版？不用重新下载整个包。</h3>
+            <p>旧的清单地址已经失效。推荐直接用新模板重新导入；如果你想保留现有实例、自己加的模组和设置，可以在 Prism 中打开 <strong>编辑 → 设置 → 自定义命令（Custom Commands）</strong>，把 <strong>启动前命令（Pre-launch command）</strong> 里的旧地址换成新地址：</p>
+            <div class="copy-row">
+              <code id="pack-url">https://hybrizat.github.io/BlueIsland-Server/pack.toml</code>
+              <button class="copy-button" type="button" data-copy-target="pack-url" aria-label="复制 pack 地址">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <span class="copy-label" aria-live="polite">复制</span>
+              </button>
+            </div>
+            <details class="tech-details">
+              <summary>查看完整启动前命令</summary>
+              <pre class="code-block"><code>java -jar packwiz-installer-bootstrap.jar --bootstrap-no-update --bootstrap-main-jar packwiz-installer.jar -s client https://hybrizat.github.io/BlueIsland-Server/pack.toml</code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mods" id="mods" aria-labelledby="mods-title">
+      <div class="container">
+        <div class="section-head section-head-center mods-head">
+          <p class="kicker kicker-light">WHAT'S INSIDE</p>
+          <h2 id="mods-title">不止机械动力。<br class="desktop-break">是一座岛的日常。</h2>
+          <p class="lead">从蒸汽车间到魔法地牢，从厨房到火车站。212 个模组在这里被当作一个整体维护。</p>
+        </div>
+
+        <div class="mod-grid">
+          <article class="mod-card mod-card-create">
+            <div class="mod-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail"></use></svg></div>
+            <p class="mod-cat">机械动力宇宙</p>
+            <h3>把想法变成产线</h3>
+            <p>从生产线到列车、无人机、蓝图加农炮和装饰方块，一整套 Create 生态已经接好。</p>
+            <ul class="mod-tags" aria-label="代表模组">
+              <li>Create</li>
+              <li>Create: Connected</li>
+              <li>Create: Dragons Plus</li>
+              <li>Create: Central Kitchen</li>
+              <li>Create: Copycats+</li>
+              <li>Steam 'n' Rails</li>
+            </ul>
+          </article>
+
+          <article class="mod-card mod-card-tech">
+            <div class="mod-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chip"></use></svg></div>
+            <p class="mod-cat">科技与自动化</p>
+            <h3>让资源真正流动</h3>
+            <p>AE2 网络、通用机械、通量网络和物流管线，把仓库、机器和物流串成一张图。</p>
+            <ul class="mod-tags" aria-label="代表模组">
+              <li>Applied Energistics 2</li>
+              <li>Mekanism</li>
+              <li>Flux Networks</li>
+              <li>ExtendedAE</li>
+              <li>Pipez</li>
+              <li>Create: New Age</li>
+            </ul>
+          </article>
+
+          <article class="mod-card mod-card-magic">
+            <div class="mod-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"></use></svg></div>
+            <p class="mod-cat">魔法与冒险</p>
+            <h3>出去打一圈再回来</h3>
+            <p>在暮色森林和地牢里升级装备，用 Iron's Spells、Apotheosis 和新灾变 Boss 打出自己的流派。</p>
+            <ul class="mod-tags" aria-label="代表模组">
+              <li>Iron's Spells 'n Spellbooks</li>
+              <li>L_Ender's Cataclysm</li>
+              <li>The Twilight Forest</li>
+              <li>Apotheosis</li>
+              <li>Iron's Apothic</li>
+              <li>Cataclysm: Spellbooks</li>
+            </ul>
+          </article>
+
+          <article class="mod-card mod-card-life">
+            <div class="mod-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"></use></svg></div>
+            <p class="mod-cat">生活与建造</p>
+            <h3>把基地过成日子</h3>
+            <p>农夫乐事全家桶、森罗物语厨房、女仆、自定义模型和摄影，让岛上不只生产，也有生活。</p>
+            <ul class="mod-tags" aria-label="代表模组">
+              <li>Farmer's Delight</li>
+              <li>Kaleidoscope Cookery</li>
+              <li>Touhou Little Maid</li>
+              <li>Yes Steve Model</li>
+              <li>Immersive Paintings</li>
+              <li>Exposure</li>
+            </ul>
+          </article>
+
+          <article class="mod-card mod-card-explore">
+            <div class="mod-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-compass"></use></svg></div>
+            <p class="mod-cat">探索与便利</p>
+            <h3>少走弯路，多去探索</h3>
+            <p>小地图、世界地图、JEI、Jade 和传送石碑都在，出门不怕迷路，回家不怕找不到箱子。</p>
+            <ul class="mod-tags" aria-label="代表模组">
+              <li>JEI</li>
+              <li>Jade</li>
+              <li>Xaero's Minimap</li>
+              <li>Xaero's World Map</li>
+              <li>Waystones</li>
+              <li>Sophisticated Backpacks</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="mods-foot">
+          <p>这里只展示每个方向的一部分。完整清单共 <strong data-mod-count>212</strong> 个受管模组。</p>
+          <a class="btn btn-outline-light" href="https://github.com/Hybrizat/BlueIsland-Server/tree/main/mods" target="_blank" rel="noopener">
+            在 GitHub 查看模组目录
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="kicker">GOOD TO KNOW</p>
+          <h2 id="faq-title">开始前，<br>你可能想问。</h2>
+          <p class="lead">大多数问题都会在启动前的自动同步里解决。遇到其他情况，再看这里。</p>
+          <a class="inline-link" href="https://github.com/Hybrizat/BlueIsland-Server/issues" target="_blank" rel="noopener">
+            到 GitHub 反馈问题
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"></use></svg>
+          </a>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" name="faq" open>
+            <summary>第一次启动需要多久？</summary>
+            <p>首次会下载约 600 MB 的模组，具体时间取决于你的网络。之后启动只同步变化的文件，会快很多；如果中途中断，再次启动会继续补齐。</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>会动我自己的模组和设置吗？</summary>
+            <p>安装器只管理清单中的文件。你自己放进实例、且不在清单里的客户端模组，以及配置、资源包和存档，都不会被清理或覆盖。注意不要放一个与清单模组同 modId、不同版本的 jar，否则可能重复加载。</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>可以在 Prism 里禁用或升级清单里的模组吗？</summary>
+            <p>不建议。服务端要求同一套模组和版本；在 Prism 里禁用或替换受管模组，既可能在下次启动时被同步回来，也可能导致无法进服。需要更新时，等新清单发布即可。</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>我之前导入过 rail-modpack 旧实例，还能用吗？</summary>
+            <p>可以，但旧清单地址已经失效。最干净的方式是下载新模板重新导入。想保留当前实例和自己加的模组，就按上面的 <a href="#migrate">旧实例迁移</a> 方法，把启动前命令里的旧地址替换掉。</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>为什么不能自己把 Minecraft 或 NeoForge 升级到最新？</summary>
+            <p>这个整合包按固定的 Minecraft 和 NeoForge 版本发布，服务端与客户端必须匹配。自己升级加载器会打破模组兼容关系，导致崩溃或无法进服；需要换版本时，等整合包和模板一起更新。</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>服务器地址在哪里？怎么加入？</summary>
+            <p>这个页面负责客户端整合包。服务器地址、白名单和开服安排请以玩家群公告为准；安装完成后，打开游戏加入服务器即可。</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>启动失败或进不了服怎么办？</summary>
+            <p>先确认客户端已经完成一次同步，并且没有自行修改受管模组或加载器版本。保留 Prism 实例的日志和报错截图，可以先发到群里求助，或到 <a href="https://github.com/Hybrizat/BlueIsland-Server/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-copy">
+            <p class="kicker kicker-light">READY TO PLAY</p>
+            <h2 id="cta-title">准备好上岛了吗？</h2>
+            <p>下载实例模板，导入 Prism。第一次启动完成同步后，直接去玩。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-large" href="template/BlueIsland-Server-prism.zip" download>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>
+                下载实例模板
+              </a>
+              <a class="btn btn-ghost btn-large" href="#install">再看一遍步骤</a>
+            </div>
+          </div>
+          <div class="cta-seal" aria-hidden="true">
+            <div class="seal-ring">
+              <img src="assets/logo-mark.svg" width="104" height="104" alt="">
+            </div>
+            <span>ISLAND PASS · 1.21.1</span>
+          </div>
+        </div>
+        <div class="cta-meta">
+          <p>服务器地址与入服方式请以玩家群公告为准。</p>
+          <a class="inline-link inline-link-dark" href="https://github.com/Hybrizat/BlueIsland-Server#readme" target="_blank" rel="noopener">
+            维护者文档
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="#top" aria-label="返回 BlueIsland 首页">
+          <img src="assets/logo-mark.svg" width="34" height="34" alt="">
+          <span class="brand-name">BlueIsland</span>
+        </a>
+        <p class="footer-tagline">BlueIsland 玩家的 Prism 整合包与自动同步清单。</p>
+        <nav class="footer-links" aria-label="页脚导航">
+          <a href="template/BlueIsland-Server-prism.zip" download>下载模板</a>
+          <a href="pack.toml">pack.toml</a>
+          <a href="https://github.com/Hybrizat/BlueIsland-Server" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Hybrizat/BlueIsland-Server/issues" target="_blank" rel="noopener">问题反馈</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BlueIsland</span>
+        <span>清单 <span data-pack-version>2026.12.16</span> · Minecraft 1.21.1 · NeoForge</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

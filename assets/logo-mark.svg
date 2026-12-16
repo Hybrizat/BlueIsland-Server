@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BlueIsland">
+  <defs>
+    <linearGradient id="bi-bg" x1="8" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F4F6A"/>
+      <stop offset="1" stop-color="#06243A"/>
+    </linearGradient>
+    <linearGradient id="bi-island" x1="12" y1="22" x2="48" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAFFFD"/>
+      <stop offset="1" stop-color="#9DEBE1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#bi-bg)"/>
+  <circle cx="47" cy="17" r="4.5" fill="#F6C66A"/>
+  <path d="M8 47C12 38 18 31 27 25C31 22 36 21 41 24C48 28 53 35 56 44C46 40 37 40 29 42C22 43.5 15 45 8 47Z" fill="url(#bi-island)"/>
+  <path d="M18 41C27 35.5 38 34 49 38.5" fill="none" stroke="#0B8394" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1.2 4"/>
+  <circle cx="24" cy="38.4" r="1.8" fill="#0C3A52"/>
+  <path d="M10.5 51.5C22 47.2 35.5 47.2 53 51.2" fill="none" stroke="#67E2D6" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M17 57.2C26 53.8 36.8 54 47 57.2" fill="none" stroke="#F6C66A" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1.4 5.2"/>
+</svg>

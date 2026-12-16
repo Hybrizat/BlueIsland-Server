@@ -14,3 +14,5 @@ jobs:
           python-version: "3.12"
       - name: Verify manifest hashes and structure
         run: python tools/verify_pack.py
+      - name: Verify Pages landing page
+        run: python tools/verify_site.py

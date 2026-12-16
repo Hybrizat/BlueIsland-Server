@@ -2,6 +2,9 @@
 
 Minecraft **1.21.1** / **NeoForge 21.1.219** 的服务端模组同步包。
 
+- **玩家安装与使用页面**：<https://hybrizat.github.io/BlueIsland-Server/>（推荐直接发给玩家）
+- 本 README 主要面向维护者与仓库使用者；玩家安装流程以上面的页面为准。
+
 - 玩家只需要一个 Prism Launcher 实例：**每次点启动都会自动检查并更新模组**，不需要 Git，也不需要手动下载/对比版本。
 - 维护者只需维护一个 Git 仓库里的 packwiz 清单：**mods 文件夹里的 jar 不进入 Git**。
 - 服务端和客户端读取同一份清单，模组版本被精确固定到服务器正在用的 jar。
@@ -123,7 +126,8 @@ git push
 - 脚本会收录 `--mods-dir` 中**所有** `*.jar`。运行更新前请确认目录里没有临时放入的开发/测试 jar（例如测试时临时塞进去的 RailDesk），否则它们也会被发布给所有玩家。
 - **不要**在仓库里运行 `packwiz update --all` 后直接提交：那会把模组升到 Modrinth 最新版，可能和服务器不一致。这个仓库的“最新 = 服务器正在用的版本”，以 `build_pack.py` 的结果为准。
 - 每次 push 后 GitHub Actions 会运行 `tools/verify_pack.py` 检查哈希链。
-- GitHub Pages 从 `main` 分支根目录发布；push 后通常 1 分钟内生效。
+- GitHub Pages 从 `main` 分支根目录发布，根目录的 `index.html` 是玩家首页（`.nojekyll` 关闭 Jekyll 静态处理）；push 后通常 1 分钟内生效。`pack.toml`、`index.toml`、`mods/`、`template/` 等仍按原路径静态提供。
+- 玩家首页会读取 `pack.toml` 和 `tools/last-build.json` 展示当前清单版本与模组数量；修改清单后无需手改页面里的数字。
 
 ### 来源回退说明
 
@@ -160,10 +164,14 @@ index.toml                # 所有受管文件的路径 + SHA-512 + 元数据标
 mods/*.pw.toml            # 每个模组的下载地址或 CurseForge project/file ID、哈希、side
 template/BlueIsland-Server-prism.zip  # Prism 实例模板（含两个 packwiz installer jar）
 server/sync-mods.bat      # 服务端启动前同步脚本
+index.html                # GitHub Pages 玩家首页（安装 / 使用 / FAQ）
+assets/                   # 首页样式、脚本、Logo、分享图等静态资源
+.nojekyll                 # 让 GitHub Pages 按纯静态文件发布
 tools/build_pack.py       # 从服务器 mods 目录重建清单（Modrinth → CurseForge → Release）
 tools/exclude-mods.txt    # 客户端专用工具排除表
 tools/make_template.py    # 重新生成 Prism 模板（MC/加载器变化时才需要）
 tools/verify_pack.py      # 哈希链校验（CI 也会跑）
+tools/verify_site.py      # 玩家首页本地资源与锚点检查（CI 也会跑）
 tools/last-build.json     # 最近一次构建的统计、来源映射、排除和去重记录
 ```
 
